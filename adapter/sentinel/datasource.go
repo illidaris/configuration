@@ -25,7 +25,7 @@ func NewNacosDataSource(client config_client.IConfigClient, group, dataId string
 		return nil, errors.New("nil nacos config client")
 	}
 	if len(group) == 0 || len(dataId) == 0 {
-		return nil, errors.New(fmt.Sprintf("invalid parameters, group: %s, dataId: %s", group, dataId))
+		return nil, fmt.Errorf("invalid parameters, group: %s, dataId: %s", group, dataId)
 	}
 	var ds = &NacosDataSource{
 		Base:   datasource.Base{},

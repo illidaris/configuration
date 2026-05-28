@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/illidaris/assembly"
 	"github.com/nacos-group/nacos-sdk-go/v2/model"
 	"github.com/nacos-group/nacos-sdk-go/v2/vo"
 )
@@ -111,6 +112,16 @@ func (n *NacosCenter) BatchRegisterService(param vo.BatchRegisterInstanceParam) 
 
 // =========================== discover ===========================
 func (n *NacosCenter) DiscoverInstanceOne(group, service string, clusters ...string) (string, error) {
+	if assembly.DebugSwitch() {
+		result, err := n.DiscoverInstances(group, service, clusters...)
+		if err != nil {
+			return "", err
+		}
+		if len(result) == 0 {
+			return "", errors.New("[DEBUG_MODE]no found instance")
+		}
+		return result[0], nil
+	}
 	instance, err := n.SelectOneHealthyInstance(vo.SelectOneHealthInstanceParam{
 		GroupName:   group,
 		ServiceName: service,
@@ -136,6 +147,9 @@ func (n *NacosCenter) DiscoverInstances(group, service string, clusters ...strin
 		return result, err
 	}
 	for _, instance := range instances {
+		if assembly.DebugSwitch() && (instance.Ip != n.GetIP()) { // 过滤掉非本机的实例，避免在调试环境中访问到其他服务实例
+			continue
+		}
 		result = append(result, fmt.Sprintf("%s:%d", instance.Ip, instance.Port))
 	}
 	return result, nil
