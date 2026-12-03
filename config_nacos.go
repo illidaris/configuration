@@ -76,11 +76,12 @@ func (c *SimpleServerConfig) ToNacosServerConfig() constant.ServerConfig {
 }
 
 type SimpleClientConfig struct {
-	NamespaceId string `yaml:"namespaceid" json:"namespaceid"` // the namespaceId of Nacos.When namespace is public, fill in the blank string here.
-	AppName     string `yaml:"appname" json:"appname"`         // the appName
-	Endpoint    string `yaml:"endpoint" json:"endpoint"`       // the endpoint for get Nacos server addresses
-	Username    string `yaml:"username" json:"username"`       // the username for nacos auth
-	Password    string `yaml:"password" json:"password"`       // the password for nacos auth
+	NamespaceId        string `yaml:"namespaceid" json:"namespaceid"`               // the namespaceId of Nacos.When namespace is public, fill in the blank string here.
+	AppName            string `yaml:"appname" json:"appname"`                       // the appName
+	Endpoint           string `yaml:"endpoint" json:"endpoint"`                     // the endpoint for get Nacos server addresses
+	Username           string `yaml:"username" json:"username"`                     // the username for nacos auth
+	Password           string `yaml:"password" json:"password"`                     // the password for nacos auth
+	DisableUseSnapShot bool   `yaml:"disableusesnapshot" json:"disableusesnapshot"` // whether disable use snapshot when get config from nacos server
 }
 
 func (c *SimpleClientConfig) GetRealPwd() string {
@@ -125,6 +126,7 @@ func (c *SimpleClientConfig) ToOption() ([]constant.ClientOption, error) {
 		constant.WithEndpoint(c.Endpoint),
 		constant.WithLogDir(logDir),
 		constant.WithLogLevel(level),
+		constant.WithDisableUseSnapShot(c.DisableUseSnapShot),
 		constant.WithLogRollingConfig(&constant.ClientLogRollingConfig{
 			MaxSize:   100,
 			MaxAge:    3,

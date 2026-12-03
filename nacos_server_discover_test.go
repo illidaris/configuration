@@ -142,7 +142,7 @@ var testRawInstances = []model.Instance{
 
 func mockSelectInstances(param vo.SelectInstancesParam) ([]model.Instance, error) {
 	result := []model.Instance{}
-	if testRawInstances == nil || len(testRawInstances) == 0 {
+	if len(testRawInstances) == 0 {
 		return result, errors.New("instance list is empty!")
 	}
 	for _, host := range testRawInstances {
